@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.EnglishGradebook" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:statusBarColor">#4C1D95</item>
+        <item name="android:navigationBarColor">#2E1065</item>
+    </style>
+</resources>

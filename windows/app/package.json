@@ -1,0 +1,7 @@
+{
+  "name": "english-gradebook",
+  "productName": "English Gradebook",
+  "version": "2.3.7",
+  "description": "English Gradebook desktop app",
+  "main": "main.js"
+}
