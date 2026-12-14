@@ -3,8 +3,6 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-val isTestBuild = project.hasProperty("testBuild")
-
 android {
     namespace = "com.teacher.englishgradebook"
     compileSdk = 34
@@ -14,23 +12,16 @@ android {
     }
 
     defaultConfig {
-        val appVersionCode = if (isTestBuild) 2026121401 else 2026121310
-        val appVersionName = if (isTestBuild) "2.3.7-test" else "2.3.7"
-        val syncUrl = if (isTestBuild) {
-            "https://gradebook-sync-test.ayoubsadok-gradebook.workers.dev"
-        } else {
-            "https://gradebook-sync.ayoubsadok-gradebook.workers.dev"
-        }
-        applicationId = if (isTestBuild) "com.teacher.englishgradebook.testing" else "com.teacher.englishgradebook"
+        applicationId = "com.teacher.englishgradebook.testing"
         minSdk = 24
         targetSdk = 34
-        versionCode = appVersionCode
-        versionName = appVersionName
-        manifestPlaceholders["appLabel"] = if (isTestBuild) "English Gradebook Test" else "English Gradebook"
-        buildConfigField("long", "APP_VERSION_CODE", "${appVersionCode}L")
-        buildConfigField("String", "APP_VERSION_NAME", "\"$appVersionName\"")
-        buildConfigField("String", "SYNC_URL", "\"$syncUrl\"")
-        buildConfigField("String", "CHANNEL", "\"${if (isTestBuild) "testing" else "production"}\"")
+        versionCode = 2026121401
+        versionName = "2.3.7-test"
+        manifestPlaceholders["appLabel"] = "English Gradebook Test"
+        buildConfigField("long", "APP_VERSION_CODE", "2026121401L")
+        buildConfigField("String", "APP_VERSION_NAME", "\"2.3.7-test\"")
+        buildConfigField("String", "SYNC_URL", "\"https://gradebook-sync-test.ayoubsadok-gradebook.workers.dev\"")
+        buildConfigField("String", "CHANNEL", "\"testing\"")
     }
 
     buildTypes {
