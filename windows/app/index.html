@@ -604,14 +604,24 @@
       scheduleCloudPush();
     }
 
+    // ---- App config (native builds can point at the test channel) ----
+    const NATIVE_APP_CONFIG = (function () {
+      try {
+        if (window.AndroidBridge && typeof AndroidBridge.getAppConfig === 'function') {
+          return JSON.parse(AndroidBridge.getAppConfig()) || {};
+        }
+      } catch (e) {}
+      return {};
+    })();
+
     // ---- Cloud sync ----
-    const SYNC_URL = 'https://gradebook-sync.ayoubsadok-gradebook.workers.dev';
+    const SYNC_URL = NATIVE_APP_CONFIG.syncUrl || 'https://gradebook-sync.ayoubsadok-gradebook.workers.dev';
     const SYNC_CODE_KEY = 'egb.syncCode';
     const SYNC_READY_KEY = 'egb.syncReady';
     const SYNC_EMAIL_KEY = 'egb.syncEmail';
     const SYNC_DIRTY_KEY = 'egb.syncDirty';
-    const APP_VERSION_CODE = 2026121310;
-    const APP_VERSION_NAME = '2.3.7';
+    const APP_VERSION_CODE = Number(NATIVE_APP_CONFIG.versionCode) || 2026121310;
+    const APP_VERSION_NAME = NATIVE_APP_CONFIG.versionName || '2.3.7';
     let cloudPushTimer = null;
     let cloudBusy = false;
     let allowAutoPush = false;

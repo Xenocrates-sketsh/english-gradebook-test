@@ -60,7 +60,7 @@ class UpdateCheckWorker(context: Context, params: WorkerParameters) : Worker(con
 
     private fun fetchVersion(): JSONObject? {
         val conn = URL(
-            "https://gradebook-sync.ayoubsadok-gradebook.workers.dev/version?t=" + System.currentTimeMillis()
+            BuildConfig.SYNC_URL + "/version?t=" + System.currentTimeMillis()
         ).openConnection() as HttpURLConnection
         conn.connectTimeout = 15000
         conn.readTimeout = 15000

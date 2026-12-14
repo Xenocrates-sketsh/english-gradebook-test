@@ -422,6 +422,20 @@ class MainActivity : AppCompatActivity() {
         fun getInstalledVersionCode(): Long = activity.getInstalledVersionCode()
 
         @JavascriptInterface
+        fun getAppConfig(): String {
+            return try {
+                org.json.JSONObject()
+                    .put("syncUrl", BuildConfig.SYNC_URL)
+                    .put("versionCode", BuildConfig.APP_VERSION_CODE)
+                    .put("versionName", BuildConfig.APP_VERSION_NAME)
+                    .put("channel", BuildConfig.CHANNEL)
+                    .toString()
+            } catch (e: Exception) {
+                "{}"
+            }
+        }
+
+        @JavascriptInterface
         fun requestNotificationPermission() {
             activity.requestNotificationPermission()
         }
